@@ -1,0 +1,64 @@
+<article>
+  {% if r.question %}<div class="last">{{ r.question }}</div>{% endif %}
+  <div class="line context">
+    <span>{{ r.scope }}</span>
+    <span class="mode">{{ r.mode }}</span>
+  </div>
+  <h1>{{ r.title }}</h1>
+  <p class="reason">{{ r.reason }}</p>
+  <p class="next"><b>下一步</b>{{ r.next_step }}</p>
+  <div class="line focus">
+    <strong>{{ r.focus }}</strong>
+    <small>假设每封 {{ '$%g'|format(r.scenario.cost) }} · 毛利率 {{ '%g'|format(r.scenario.margin * 100) }}%</small>
+  </div>
+  <div class="metrics">
+    {% for name, value, caption in r.totals %}
+    <div><span>{{ name }}</span><strong>{{ value }}</strong><small>{{ caption }}</small></div>
+    {% endfor %}
+  </div>
+</article>
+<section class="block plot">
+  <div class="line"><h2>{{ r.chart_title }}</h2><small>虚线为零，圆点为估计值</small></div>
+  {% for item in r.chart.bars %}
+    <div class="plotrow">
+      <strong>{{ item.name }}</strong>
+      <div class="track {{ 'mixed' if item.status == '方向待确认' else 'down' if item.status == '区间为负' else '' }}" aria-hidden="true">
+        <div class="range" style="left:{{ item.low }}%;width:{{ item.width }}%"></div>
+        <div class="zero" style="left:{{ r.chart.zero }}%"></div>
+        <div class="point" style="left:{{ item.point }}%"></div>
+      </div>
+      <div class="number"><b>{{ item.value }}</b><small>{{ item.interval }}</small></div>
+    </div>
+  {% endfor %}
+  <p class="note">{% if r.plan.action == 'targeting' %}两项排序使用相同的留出顾客。最下行直接比较两种选人策略。{% else %}每项均与对应的不发信组比较。跨过零表示方向尚不确定。{% endif %}</p>
+</section>
+{% if r.curve_svg %}
+<section class="block">
+  <h2>覆盖率变化时，哪种排序带来更多买家？</h2>
+  <div class="scroll"><div style="min-width:640px">{{ r.curve_svg|safe }}</div></div>
+  <p class="note">橙色虚线标记当前覆盖率。左图按整份名单折算买家，右图按实际发信人数折算。只在同一张图内比较。面积概括全程，决策还要看对应预算档的区间。</p>
+</section>
+{% endif %}
+{% for title, columns, records in r.tables %}
+<section class="block data">
+  <h2>{{ title }}</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for record in records %}
+        <tr{% if r.plan.action == 'targeting' and record[0] == (r.scenario.coverage|string ~ '%') %} style="background:#e7f5f1;font-weight:700"{% endif %}>{% for value in record %}<td>{{ value }}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}
+<details class="block">
+  <summary>核查数据、计算方法{% if r.sql %}与 SQL{% endif %}</summary>
+  <div class="steps">{{ r.trace|join(' → ') }}</div>
+  <p>数据来自 <a href="{{ source }}" target="_blank" rel="noopener noreferrer">Hillstrom 电商邮件随机实验</a>。三组按 1∶1∶1 设计，分流检验 p = {{ '%.4f'|format(exp.srm) }}。共 {{ '{:,}'.format(exp.duplicates) }} 条记录与此前行完全相同，源表缺少顾客编号，按原表保留。</p>
+  <ul>{% for note in r.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+  {% if r.sql %}<pre>{{ r.sql }}</pre>{% endif %}
+  <small>hillstrom.csv · SHA-256 {{ exp.digest }}</small>
+</details>

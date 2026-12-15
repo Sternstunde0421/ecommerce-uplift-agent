@@ -1,0 +1,6 @@
+# 完整复盘环境，应用本身只依赖 campaign_agent/requirements.txt
+-r campaign_agent/requirements.txt
+lightgbm==4.6.0
+matplotlib>=3.8,<4
+ipykernel>=6,<8
+jupyterlab>=4,<5

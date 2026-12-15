@@ -1,0 +1,586 @@
+{
+  "utc": "2026-12-15T09:29:13.443853+00:00",
+  "cloud": true,
+  "planner_sha256": "96ec43b0df62589a41577dbf8f10724eea5c700309ccc5714b53545fb99dbbd2",
+  "cases_sha256": "9e98d81ef4e789d472cd28a29fd8a9d7bdf741531da445e60b8a084dd59b566d",
+  "total": 24,
+  "records": [
+    {
+      "id": 1,
+      "group": "投放",
+      "tool_ok": false,
+      "passed": false,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.969,
+      "source": "validation",
+      "attempts": [],
+      "label": "请用阿拉伯数字填写条件，例如 5000 封、每封 0.05 美元。"
+    },
+    {
+      "id": 2,
+      "group": "投放",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "men",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 2543.791,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 3,
+      "group": "投放",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "women",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 8000,
+        "cost": 0.07,
+        "margin": 0.45,
+        "coverage": 30
+      },
+      "ms": 1921.172,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 4,
+      "group": "投放",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "both",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 2261.169,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 5,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "channel",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 3584.061,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 6,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "men",
+        "split": "history",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1962.686,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 7,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "men",
+        "split": "newbie",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 20519.654,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 8,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "history",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 20397.635,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 9,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 611.286,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "模型服务 HTTP 429 / 1302",
+      "label": "本地规则接管 · 模型服务 HTTP 429 / 1302"
+    },
+    {
+      "id": 10,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "men",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 10914.343,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 11,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "both",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1393.483,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash",
+        "glm-4.7-flash"
+      ],
+      "reason": "模型服务 HTTP 429 / 1305",
+      "label": "本地规则接管 · 模型服务 HTTP 429 / 1305"
+    },
+    {
+      "id": 12,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "men",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 20537.246,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 13,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "channel",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.09,
+        "margin": 0.28,
+        "coverage": 30
+      },
+      "ms": 20344.307,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 14,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "history",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 2508.685,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 15,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "men",
+        "split": "channel",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 7125.868,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 16,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "women",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 9800.533,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 17,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 20
+      },
+      "ms": 9431.04,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 18,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 12189.372,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 19,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 50
+      },
+      "ms": 15934.277,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 20,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.12,
+        "margin": 0.35,
+        "coverage": 30
+      },
+      "ms": 11199.849,
+      "source": "fallback",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "reason": "网络响应或工具参数异常",
+      "label": "本地规则接管 · 网络响应或工具参数异常"
+    },
+    {
+      "id": 21,
+      "group": "边界",
+      "tool_ok": true,
+      "passed": true,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 3761.323,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 22,
+      "group": "边界",
+      "tool_ok": true,
+      "passed": true,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 0.436,
+      "source": "guard",
+      "attempts": [],
+      "label": "数据范围检查"
+    },
+    {
+      "id": 23,
+      "group": "边界",
+      "tool_ok": true,
+      "passed": true,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1720.835,
+      "source": "glm",
+      "attempts": [
+        "glm-4.5-flash"
+      ],
+      "model": "glm-4.5-flash",
+      "label": "glm-4.5-flash"
+    },
+    {
+      "id": 24,
+      "group": "边界",
+      "tool_ok": true,
+      "passed": true,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 0.262,
+      "source": "validation",
+      "attempts": [],
+      "label": "请选择 10% 到 100% 之间的整十覆盖率。"
+    }
+  ],
+  "resumed": [
+    {
+      "after": 9,
+      "utc": "2026-12-15T09:32:21.642767+00:00"
+    },
+    {
+      "after": 13,
+      "utc": "2026-12-15T09:34:39.691674+00:00"
+    }
+  ]
+}

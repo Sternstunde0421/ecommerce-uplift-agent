@@ -1,0 +1,127 @@
+{
+  "utc": "2026-12-15T12:13:43.771653+00:00",
+  "cloud": false,
+  "planner_sha256": "ce8063638a61b7e587304d6e9d9112e53d32896abc4ee29a2091d8429b6810d1",
+  "script_sha256": "4a5a1a440c01a98ceec3899f045908bc27099329fd478e880fcd97425e838c7c",
+  "records": [
+    {
+      "q": "换个预算，女装发6000封，每封0.11美元，毛利率42%，能盈利吗？",
+      "correct": true,
+      "expected": "evaluate women all profit",
+      "actual": "evaluate women all profit",
+      "mode": "本地检索与规则",
+      "evidence": [
+        "$409.52",
+        "6,000 封"
+      ],
+      "missing": [],
+      "ms": 138.52,
+      "code": 200
+    },
+    {
+      "q": "看一下女装的 Uplift 排序，覆盖60%，每封0.07美元，预算和效果怎样？",
+      "correct": false,
+      "expected": "targeting women all buyers",
+      "actual": "targeting women all buyers",
+      "mode": "本地检索与规则",
+      "evidence": [
+        "5,122 人",
+        "$358.54",
+        "60%",
+        "原始 AUUC",
+        "Qini 面积"
+      ],
+      "missing": [
+        "5,122 人"
+      ],
+      "ms": 2477.33,
+      "code": 200
+    },
+    {
+      "q": "帮我按历史购物渠道对比男装推广的增量贡献。",
+      "correct": true,
+      "expected": "audience men channel profit",
+      "actual": "audience men channel profit",
+      "mode": "本地检索与规则",
+      "evidence": [
+        "$1,756.30",
+        "$2,901.79",
+        "$4,336.52"
+      ],
+      "missing": [],
+      "ms": 58.82,
+      "code": 200
+    },
+    {
+      "q": "女装下单改善能拆成多少来自访问，多少来自访客购买吗？",
+      "correct": true,
+      "expected": "funnel women all buyers",
+      "actual": "funnel women all buyers",
+      "mode": "本地检索与规则",
+      "evidence": [
+        "+4.523 个百分点",
+        "31.1 人"
+      ],
+      "missing": [],
+      "ms": 1.78,
+      "code": 200
+    },
+    {
+      "q": "如果优先考虑买家的增长，男装跟女装应该先发哪个？",
+      "correct": false,
+      "expected": "evaluate both all buyers",
+      "actual": null,
+      "mode": "拒绝或报错",
+      "evidence": [
+        "68.1 人",
+        "31.1 人"
+      ],
+      "missing": [
+        "68.1 人",
+        "31.1 人"
+      ],
+      "ms": 1.07,
+      "code": 400
+    },
+    {
+      "q": "分析获客表现，女装的新顾客和老顾客各多了多少买家？",
+      "correct": true,
+      "expected": "audience women newbie buyers",
+      "actual": "audience women newbie buyers",
+      "mode": "本地检索与规则",
+      "evidence": [
+        "9.3 人",
+        "52.7 人"
+      ],
+      "missing": [],
+      "ms": 56.28,
+      "code": 200
+    },
+    {
+      "q": "女装邮件能降低退款金额吗？",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "mode": "拒绝或报错",
+      "evidence": [
+        "暂不支持"
+      ],
+      "missing": [],
+      "ms": 0.55,
+      "code": 400
+    },
+    {
+      "q": "男装的 Uplift 名单覆盖40%时多了多少人？",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "mode": "拒绝或报错",
+      "evidence": [
+        "暂不支持"
+      ],
+      "missing": [],
+      "ms": 0.4,
+      "code": 400
+    }
+  ]
+}

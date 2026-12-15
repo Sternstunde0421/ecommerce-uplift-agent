@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投放分析台 · Hillstrom</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='workbench.css') }}">
+  <script defer src="{{ url_for('static', filename='workbench.js') }}"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>投放分析台</div>
+  <div class="dataset">Hillstrom 邮件实验 <span>{{ '{:,}'.format(exp.n) }} 名顾客 · 14 天观察期</span></div>
+  <button id="download" class="outline">↓&ensp;导出简报</button>
+</header>
+<main>
+  <aside>
+    <nav aria-label="分析任务">
+      <h2>分析任务</h2>
+      <button data-action="evaluate">投放收益比较</button>
+      <button data-action="audience">人群优先级</button>
+      <button data-action="funnel">转化漏斗</button>
+      <button data-action="targeting">选人模型与预算</button>
+    </nav>
+    <form id="settings">
+      <div class="line"><h2>分析条件</h2><button type="button" class="text" id="reset">重置</button></div>
+      <label>邮件策略
+        <select id="mail">{% for key in ['both','women','men'] %}<option value="{{ key }}">{{ labels[key] }}</option>{% endfor %}</select>
+      </label>
+      <label id="splitLabel">分群维度
+        <select id="split">{% for key, name in splits.items() if key != 'all' %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select>
+      </label>
+      <label>决策目标
+        <select id="goal">{% for key, name in goals.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select>
+      </label>
+      <label id="coverageLabel" hidden>名单覆盖率
+        <select id="coverage">{% for pct in coverages %}<option value="{{ pct }}">{{ pct }}%</option>{% endfor %}</select>
+      </label>
+      <h2>测算假设 <small>美元</small></h2>
+      <label>计划发信量
+        <span class="field"><input id="volume" type="number" step="1" min="1" max="10000000" required><span>封</span></span>
+      </label>
+      <div class="dual">
+        <label>单封成本<span class="field"><span>$</span><input id="cost" type="number" min="0" max="1000" step="any" required></span></label>
+        <label>毛利率<span class="field"><input id="margin" type="number" min="0" max="100" step="any" required><span>%</span></span></label>
+      </div>
+      <button class="primary" id="apply">重新测算</button>
+    </form>
+    <p id="modelNote" hidden>女装邮件 · 按留出集覆盖比例选人。单价影响预算，单价和毛利率共同影响贡献。询问多个覆盖率时，首档显示在上方，十档结果列在下方。</p>
+  </aside>
+  <section class="workspace">
+    <form id="ask" class="ask">
+      <div class="line">
+        <label for="question">向分析 Agent 提问</label>
+        <label class="engine"><input type="checkbox" id="glm" {% if not configured %}disabled{% endif %}>GLM 规划</label>
+      </div>
+      <div class="question">
+        <input type="text" id="question" maxlength="300" autocomplete="off" required placeholder="例如，女装邮件按历史购买分群，谁能带来更多买家？">
+        <button class="primary" id="send">分析&ensp;↗</button>
+      </div>
+      <div class="examples">
+        <button type="button">两款邮件哪种更赚钱？</button>
+        <button type="button">女装按渠道比较贡献</button>
+        <button type="button">女装覆盖 30%，看 Uplift 曲线</button>
+        <button type="button">女装邮件的增长来自哪个环节？</button>
+        <button type="button">单封成本涨到 0.18 美元呢？</button>
+      </div>
+      <small id="modeHint" {% if configured %}hidden{% endif %}>{% if configured %}问题和上轮选项会发送至智谱 GLM‑4.5‑Flash。模型繁忙时尝试 4.7‑Flash，失败后本地接管。请勿填写隐私信息。{% else %}本地模式可用。配置 GLM_API_KEY 后可开启 GLM 规划。{% endif %}</small>
+    </form>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <div id="report" aria-live="polite">{{ initial.html|safe }}</div>
+  </section>
+</main>
+<script type="application/json" id="initial">{{ initial|tojson }}</script>
+</body>
+</html>

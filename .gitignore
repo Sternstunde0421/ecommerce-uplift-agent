@@ -1,0 +1,28 @@
+# Local data and configuration
+/hillstrom.csv
+.env
+.env.*
+*.pem
+*.key
+*.sqlite*
+*.db
+
+# Python environments, notebook checkpoints and fitted models
+.venv/
+venv/
+.ml_deps/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+models/
+*.joblib
+*.pkl
+
+# Keep archived evaluation results separate from later runs
+campaign_agent/evaluation/latest_*.json
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

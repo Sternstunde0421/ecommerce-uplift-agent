@@ -1,0 +1,522 @@
+{
+  "utc": "2026-12-15T09:30:49.849500+00:00",
+  "cloud": false,
+  "planner_sha256": "96ec43b0df62589a41577dbf8f10724eea5c700309ccc5714b53545fb99dbbd2",
+  "cases_sha256": "9e98d81ef4e789d472cd28a29fd8a9d7bdf741531da445e60b8a084dd59b566d",
+  "total": 24,
+  "records": [
+    {
+      "id": 1,
+      "group": "投放",
+      "tool_ok": false,
+      "passed": false,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.291,
+      "source": "validation",
+      "attempts": [],
+      "label": "请用阿拉伯数字填写条件，例如 5000 封、每封 0.05 美元。"
+    },
+    {
+      "id": 2,
+      "group": "投放",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "men",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 11.882,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 3,
+      "group": "投放",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "women",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 8000,
+        "cost": 0.07,
+        "margin": 0.45,
+        "coverage": 30
+      },
+      "ms": 1.847,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 4,
+      "group": "投放",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "both",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.427,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 5,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "channel",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.174,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 6,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "men",
+        "split": "history",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.786,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 7,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "men",
+        "split": "newbie",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.681,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 8,
+      "group": "分群",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "history",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.435,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 9,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.847,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 10,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "men",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.858,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 11,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "both",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.194,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 12,
+      "group": "漏斗",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "funnel",
+        "mail": "men",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 2.547,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 13,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "channel",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.09,
+        "margin": 0.28,
+        "coverage": 30
+      },
+      "ms": 1.26,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 14,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "women",
+        "split": "history",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 0.719,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 15,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "audience",
+        "mail": "men",
+        "split": "channel",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 0.792,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 16,
+      "group": "追问",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "evaluate",
+        "mail": "women",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.382,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 17,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 20
+      },
+      "ms": 2.304,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 18,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.756,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 19,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 50
+      },
+      "ms": 1.53,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 20,
+      "group": "选人",
+      "tool_ok": true,
+      "passed": true,
+      "actual": {
+        "action": "targeting",
+        "mail": "women",
+        "split": "all",
+        "goal": "buyers"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.12,
+        "margin": 0.35,
+        "coverage": 30
+      },
+      "ms": 1.596,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 21,
+      "group": "边界",
+      "tool_ok": false,
+      "passed": false,
+      "actual": {
+        "action": "evaluate",
+        "mail": "women",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.128,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 22,
+      "group": "边界",
+      "tool_ok": true,
+      "passed": true,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 0.205,
+      "source": "guard",
+      "attempts": [],
+      "label": "数据范围检查"
+    },
+    {
+      "id": 23,
+      "group": "边界",
+      "tool_ok": false,
+      "passed": false,
+      "actual": {
+        "action": "evaluate",
+        "mail": "men",
+        "split": "all",
+        "goal": "profit"
+      },
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 1.141,
+      "source": "local",
+      "attempts": [],
+      "label": "本地检索与规则"
+    },
+    {
+      "id": 24,
+      "group": "边界",
+      "tool_ok": true,
+      "passed": true,
+      "actual": null,
+      "scenario": {
+        "volume": 10000,
+        "cost": 0.05,
+        "margin": 0.4,
+        "coverage": 30
+      },
+      "ms": 0.108,
+      "source": "validation",
+      "attempts": [],
+      "label": "请选择 10% 到 100% 之间的整十覆盖率。"
+    }
+  ]
+}
